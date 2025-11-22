@@ -1,0 +1,518 @@
+ <!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Romin Patel - Developer Portfolio</title>
+  <meta name="description" content="Romin Patel — Full-stack MERN developer. Dark-tech neon portfolio with animations and live GitHub projects." />
+
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            accent: '#00e5ff',
+            accent2: '#8b5cf6',
+            neonGreen: '#00ffa3',
+            card: '#0b0f15',
+            panel: '#071018'
+          },
+          fontFamily: {
+            inter: ['Inter', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial']
+          },
+          keyframes: {
+            shimmer: { '0%': { backgroundPosition: '-400px 0' }, '100%': { backgroundPosition: '400px 0' } },
+            floaty: { '0%': { transform: 'translateY(0)' }, '50%': { transform: 'translateY(-8px)' }, '100%': { transform: 'translateY(0)' } },
+            slowspin: { '0%': { transform: 'rotate(0deg)' }, '100%': { transform: 'rotate(360deg)' } }
+          },
+          animation: {
+            shimmer: 'shimmer 3s linear infinite',
+            floaty: 'floaty 6s ease-in-out infinite',
+            slowspin: 'slowspin 40s linear infinite'
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg-1: #05060a;
+      --bg-2: #07101a;
+      --grid: rgba(255,255,255,0.02);
+      --glass: rgba(255,255,255,0.03);
+      --neon: rgba(0,229,255,0.12);
+    }
+    html,body { height:100%; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: radial-gradient(circle at 10% 10%, rgba(139,92,246,0.06), transparent 8%),
+                  radial-gradient(circle at 90% 85%, rgba(0,229,255,0.04), transparent 12%),
+                  linear-gradient(180deg, var(--bg-1) 0%, var(--bg-2) 100%);
+      color: #e6eef6;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* animated subtle grid overlay */
+    .grid-overlay {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      background-image:
+        linear-gradient(transparent 95%, var(--grid) 95%),
+        linear-gradient(90deg, transparent 95%, var(--grid) 95%);
+      background-size: 28px 28px, 28px 28px;
+      opacity: 0.6;
+      mix-blend-mode: overlay;
+      transform: translateZ(0);
+      animation: slowspin 120s linear infinite;
+      z-index: 0;
+    }
+
+    .glass {
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border: 1px solid rgba(255,255,255,0.04);
+      backdrop-filter: blur(6px);
+    }
+
+    /* neon headings */
+    .neon {
+      text-shadow: 0 0 8px rgba(0,229,255,0.07), 0 0 22px rgba(139,92,246,0.04);
+    }
+
+    /* focus for accessibility */
+    .focus-ring:focus { outline: 3px solid rgba(0,229,255,0.12); outline-offset: 2px; }
+
+    /* section separators */
+    .section-sep {
+      height: 1px;
+      background: linear-gradient(90deg, transparent, rgba(255,255,255,0.03), transparent);
+    }
+
+    @media (max-width:640px) {
+      .desktop-only { display:none; }
+    }
+  </style>
+</head>
+<body class="antialiased">
+
+  <!-- subtle animated grid overlay -->
+  <div class="grid-overlay" aria-hidden="true"></div>
+
+  <!-- NAV -->
+  <header class="fixed top-6 left-1/2 transform -translate-x-1/2 z-40 w-[min(96%,1200px)]">
+    <nav class="glass rounded-full px-4 py-2 flex items-center justify-between gap-4 shadow-lg">
+      <div class="flex items-center gap-4">
+        <a href="#home" class="flex items-center gap-3 no-underline focus-ring" aria-label="Go to home">
+          <div class="w-10 h-10 rounded-full bg-gradient-to-br from-accent to-accent2 p-1 shadow-inner flex items-center justify-center">
+            <svg class="w-6 h-6 text-black" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2L2 7l10 5 10-5-10-5z"/></svg>
+          </div>
+          <span class="font-semibold text-sm">Romin Patel</span>
+        </a>
+
+        <div class="hidden md:flex items-center gap-2 text-sm desktop-only">
+          <a class="px-3 py-1 hover:text-accent focus-ring" href="#projects">Projects</a>
+          <a class="px-3 py-1 hover:text-accent focus-ring" href="#skills">Skills</a>
+          <a class="px-3 py-1 hover:text-accent focus-ring" href="#timeline">Stack</a>
+          <a class="px-3 py-1 hover:text-accent focus-ring" href="#about">About</a>
+          <a class="px-3 py-1 hover:text-accent focus-ring" href="#contact">Contact</a>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-3">
+        <a id="resumeBtnTop" class="px-3 py-1 rounded-full bg-gradient-to-r from-accent to-accent2 text-black text-sm font-medium shadow" href="/resume.pdf">Resume</a>
+        <button id="themeToggle" aria-label="Toggle theme" class="p-2 rounded-md glass focus-ring">🌙</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="relative z-10 max-w-6xl mx-auto px-6 pt-28 pb-28">
+
+    <!-- HERO -->
+    <section id="home" class="mb-16">
+      <div class="grid md:grid-cols-2 gap-8 items-center">
+        <div>
+          <h1 class="text-5xl md:text-6xl font-extrabold leading-tight neon">Romin Patel</h1>
+          <p class="mt-4 text-slate-300 max-w-xl text-lg">Computer Science student • Full-stack MERN developer. I build scalable APIs, polished React frontends, and reliable data systems. I focus on developer experience, production hygiene, and simple, maintainable interfaces.</p>
+
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="#projects" class="inline-flex items-center gap-2 px-5 py-3 rounded-full ring-1 ring-white/6 hover:scale-105 transition focus-ring">Explore projects</a>
+            <a href="#contact" class="inline-flex items-center gap-2 px-5 py-3 rounded-full bg-gradient-to-r from-accent to-accent2 text-black font-medium hover:shadow-lg focus-ring">Hire / Contact</a>
+          </div>
+
+          <ul class="mt-6 text-sm text-slate-400 space-y-1">
+            <li>Winnipeg, Canada • (431) 336-1593 • <a class="underline" href="mailto:romintpatel@gmail.com">romintpatel@gmail.com</a></li>
+            <li><a href="https://github.com/romin-debug" target="_blank" class="underline">GitHub</a> • <a href="#" class="underline">LinkedIn</a></li>
+          </ul>
+
+          <div class="mt-6 flex items-center gap-3 text-sm text-slate-400">
+            <div>Primary:</div>
+            <div class="flex gap-2 flex-wrap">
+              <span class="px-3 py-1 rounded-full ring-1 ring-white/6 bg-card">React</span>
+              <span class="px-3 py-1 rounded-full ring-1 ring-white/6 bg-card">Node.js</span>
+              <span class="px-3 py-1 rounded-full ring-1 ring-white/6 bg-card">Express</span>
+              <span class="px-3 py-1 rounded-full ring-1 ring-white/6 bg-card">MongoDB</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="p-6 rounded-2xl glass ring-1 ring-white/6 shadow-lg">
+          <div class="flex items-center justify-between">
+            <div>
+              <p class="text-xs text-slate-400">Current</p>
+              <p class="font-semibold text-white">Full-stack projects & mentoring</p>
+            </div>
+            <div class="text-right">
+              <!-- <p class="text-xs text-slate-400">Availability</p> -->
+              <p class="font-medium text-emerald-300">Open for opportunities</p>
+            </div>
+          </div>
+
+          <div class="mt-4 border-t border-white/5 pt-4 text-sm text-slate-300">
+            <div class="grid grid-cols-2 gap-2">
+              <div>API design & auth</div>
+              <div>Responsive components</div>
+              <div>CI/CD & testing</div>
+              <div>Docker & containers</div>
+            </div>
+          </div>
+
+          <div class="mt-4 flex items-center justify-between text-sm text-slate-400">
+            <div>★ Projects: <span id="repoCount">—</span></div>
+            <div class="text-xs">Press <kbd class="bg-white/5 px-2 py-0.5 rounded">P</kbd> to jump to Projects</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <div class="section-sep my-8" aria-hidden="true"></div>
+
+    <!-- PROJECTS -->
+    <section id="projects" class="mb-20" aria-labelledby="projects-heading">
+      <div class="flex items-center justify-between mb-6">
+        <h2 id="projects-heading" class="text-3xl font-bold">Projects</h2>
+        <div class="text-sm text-slate-400">Curated from GitHub with live stats</div>
+      </div>
+
+      <div id="projectsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"></div>
+      <div id="projectsNotice" class="mt-4 text-sm text-slate-400"></div>
+    </section>
+
+    <div class="section-sep my-8" aria-hidden="true"></div>
+
+    <!-- SKILLS -->
+    <section id="skills" class="mb-20" aria-labelledby="skills-heading">
+      <div class="flex items-center justify-between mb-6">
+        <h2 id="skills-heading" class="text-3xl font-bold">Skills</h2>
+        <div class="text-sm text-slate-400">Tooling · Frameworks · Practices</div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="p-4 rounded-xl glass ring-1 ring-white/6 hover:scale-105 transition">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center bg-gradient-to-br from-accent to-accent2 text-black">JS</div>
+            <div>
+              <div class="font-medium text-white">JavaScript & TypeScript</div>
+              <div class="text-sm text-slate-400">ES6+, TS, DOM, Vite</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl glass ring-1 ring-white/6 hover:scale-105 transition">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center bg-gradient-to-br from-[#ff7a59] to-[#ffea00] text-black">R</div>
+            <div>
+              <div class="font-medium text-white">React</div>
+              <div class="text-sm text-slate-400">Hooks, SSR/SPA, component design</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl glass ring-1 ring-white/6 hover:scale-105 transition">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center bg-gradient-to-br from-[#2dd4bf] to-[#06b6d4] text-black">N</div>
+            <div>
+              <div class="font-medium text-white">Node.js & Express</div>
+              <div class="text-sm text-slate-400">APIs, auth, JWT, microservices</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="p-4 rounded-xl glass ring-1 ring-white/6 hover:scale-105 transition">
+          <div class="flex items-start gap-3">
+            <div class="w-10 h-10 rounded-lg flex items-center justify-center bg-gradient-to-br from-[#7c3aed] to-[#a78bfa] text-black">DB</div>
+            <div>
+              <div class="font-medium text-white">Databases & Infra</div>
+              <div class="text-sm text-slate-400">MongoDB, SQL, Docker, CI/CD</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-sep my-8" aria-hidden="true"></div>
+
+    <!-- TIMELINE -->
+    <section id="timeline" class="mb-20" aria-labelledby="timeline-heading">
+      <h2 id="timeline-heading" class="text-3xl font-bold mb-6">Tech Stack Timeline</h2>
+      <div class="relative">
+        <div class="absolute left-4 top-0 bottom-0 w-0.5 bg-white/6"></div>
+        <div class="space-y-8 pl-12">
+          <article class="relative">
+            <div class="absolute -left-8 top-1 w-6 h-6 rounded-full bg-accent ring-4 ring-black"></div>
+            <div class="p-4 rounded-xl glass ring-1 ring-white/6">
+              <div class="text-sm text-slate-400">2018</div>
+              <div class="font-medium text-white">HTML & CSS - Foundation</div>
+              <div class="text-sm text-slate-400">Built static UIs and learned responsive patterns.</div>
+            </div>
+          </article>
+
+          <article class="relative">
+            <div class="absolute -left-8 top-1 w-6 h-6 rounded-full bg-accent2 ring-4 ring-black"></div>
+            <div class="p-4 rounded-xl glass ring-1 ring-white/6">
+              <div class="text-sm text-slate-400">2020</div>
+              <div class="font-medium text-white">JavaScript & Tooling</div>
+              <div class="text-sm text-slate-400">ES modules, NPM, bundlers, and testing basics.</div>
+            </div>
+          </article>
+
+          <article class="relative">
+            <div class="absolute -left-8 top-1 w-6 h-6 rounded-full bg-emerald-400 ring-4 ring-black"></div>
+            <div class="p-4 rounded-xl glass ring-1 ring-white/6">
+              <div class="text-sm text-slate-400">2023-2025</div>
+              <div class="font-medium text-white">MERN + Cloud</div>
+              <div class="text-sm text-slate-400">React frontends, Express backends, MongoDB, CI/CD.</div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-sep my-8" aria-hidden="true"></div>
+
+    <!-- EXPERIENCE & ABOUT -->
+    <section id="experience" class="mb-20 grid lg:grid-cols-2 gap-6">
+      <div>
+        <h2 class="text-3xl font-bold mb-4">Experience & Education</h2>
+        <div class="grid gap-4">
+          <div class="p-4 rounded-xl glass ring-1 ring-white/6">
+            <div class="font-medium text-white">Peer Tutor - Data Structures & Algorithms</div>
+            <div class="text-sm text-slate-400">Sep 2025 - Dec 2025 • University of Manitoba</div>
+            <p class="mt-2 text-slate-300 text-sm">Mentored students in Java and C++ on graphs, DP, trees, and algorithms; ran debugging labs.</p>
+          </div>
+
+          <div class="p-4 rounded-xl glass ring-1 ring-white/6">
+            <div class="font-medium text-white">IT Support Student</div>
+            <div class="text-sm text-slate-400">Aug 2022 - Dec 2022 • BVM</div>
+            <p class="mt-2 text-slate-300 text-sm">Handled user support, wrote troubleshooting guides, and improved lab uptime.</p>
+          </div>
+
+          <div class="p-4 rounded-xl glass ring-1 ring-white/6">
+            <div class="font-medium text-white">Education</div>
+            <div class="text-sm text-slate-400">B.Sc. Computer Science - University of Winnipeg • Expected 2027</div>
+            <p class="mt-2 text-slate-300 text-sm">Data structures, databases, networking, software engineering.</p>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 class="text-3xl font-bold mb-4">About & Certifications</h2>
+        <div class="p-6 rounded-xl glass ring-1 ring-white/6">
+          <p id="aboutText" class="text-slate-300">I'm Romin — I enjoy building practical web apps and reliable backends. My focus is production-grade code, clear UX, and continual learning.</p>
+          <div class="mt-4 text-sm text-slate-400"><strong>Certs:</strong> LinkedIn Learning, Google's Professional IT support certificate.</div>
+        </div>
+      </div>
+    </section>
+
+    <div class="section-sep my-8" aria-hidden="true"></div>
+
+    <!-- CONTACT -->
+    <section id="contact" class="mb-20 grid lg:grid-cols-2 gap-6">
+      <div>
+        <h3 class="text-2xl font-semibold mb-3">Contact</h3>
+        <form id="contactForm" class="p-6 rounded-xl glass ring-1 ring-white/6 grid gap-3" aria-label="Contact form">
+          <label class="text-slate-300">Name
+            <input name="name" required class="w-full mt-1 p-3 rounded-md bg-transparent ring-1 ring-white/6 text-slate-200 focus-ring" />
+          </label>
+
+          <label class="text-slate-300">Email
+            <input type="email" name="email" required class="w-full mt-1 p-3 rounded-md bg-transparent ring-1 ring-white/6 text-slate-200 focus-ring" />
+          </label>
+
+          <label class="text-slate-300">Message
+            <textarea name="message" rows="5" required class="w-full mt-1 p-3 rounded-md bg-transparent ring-1 ring-white/6 text-slate-200 focus-ring"></textarea>
+          </label>
+
+          <div class="flex items-center justify-between">
+            <button type="submit" class="px-4 py-2 rounded-md bg-gradient-to-r from-accent to-accent2 text-black font-medium">Send message</button>
+            <div id="contactNotice" class="text-sm text-slate-400"></div>
+          </div>
+        </form>
+      </div>
+
+      <aside class="p-6 rounded-xl glass ring-1 ring-white/6 text-slate-300">
+        <div class="font-medium">Socials & Info</div>
+        <div class="mt-3 flex gap-3">
+          <a href="https://github.com/romin-debug" target="_blank" class="underline">GitHub</a>
+          <a href="#" class="underline">LinkedIn</a>
+        </div>
+        <div class="mt-6 text-sm text-slate-400">Location: Winnipeg, Canada</div>
+        <div class="mt-3 text-sm">Resume: <a id="resumeLink" href="/resume.pdf" class="underline">Download PDF</a></div>
+      </aside>
+    </section>
+
+    <footer class="py-8 text-center text-sm text-slate-400">Made with care • Tailwind • Update the EmailJS vars in script.</footer>
+  </main>
+
+  <!-- SCRIPTS: behavior + GitHub repos loader -->
+  <script>
+    // CONFIG (edit)
+    const GITHUB_USER = 'romin-debug';
+    const FILTER_REPOS = ['nasa-react-app', 'videoStreaming-backend', 'backend_leaderboard'];
+    const RESUME_LINK = '/resume.pdf';
+    const EMAILJS_USER = 'YOUR_EMAILJS_USER_ID';
+    const EMAILJS_SERVICE = 'YOUR_SERVICE_ID';
+    const EMAILJS_TEMPLATE = 'YOUR_TEMPLATE_ID';
+
+    // DOM shortcuts
+    const projectsGrid = document.getElementById('projectsGrid');
+    const projectsNotice = document.getElementById('projectsNotice');
+
+    // hydrate resume links
+    document.getElementById('resumeBtnTop').href = RESUME_LINK;
+    const resumeLinkEl = document.getElementById('resumeLink');
+    if (resumeLinkEl) resumeLinkEl.href = RESUME_LINK;
+
+    // theme toggle (just toggles dark class for demonstration)
+    (function themeInit(){
+      const themeToggle = document.getElementById('themeToggle');
+      const stored = localStorage.getItem('theme');
+      if (stored === 'light') document.documentElement.classList.remove('dark');
+      else document.documentElement.classList.add('dark'); // default dark
+      themeToggle.addEventListener('click', () => {
+        document.documentElement.classList.toggle('dark');
+        localStorage.setItem('theme', document.documentElement.classList.contains('dark') ? 'dark' : 'light');
+      });
+    })();
+
+    // About text persisted (optional)
+    if (localStorage.getItem('aboutText')) {
+      document.getElementById('aboutText').textContent = localStorage.getItem('aboutText');
+    }
+
+    // Keyboard shortcut: P -> projects
+    window.addEventListener('keydown', (e) => {
+      if (e.key.toLowerCase() === 'p' && !['INPUT','TEXTAREA'].includes(document.activeElement.tagName)) {
+        document.getElementById('projects').scrollIntoView({ behavior: 'smooth' });
+      }
+    });
+
+    // Fetch GitHub repos (filtered) and render cards
+    async function loadReposFiltered() {
+      projectsNotice.textContent = 'Loading selected repositories...';
+      try {
+        const res = await fetch(`https://api.github.com/users/${GITHUB_USER}/repos?per_page=100&sort=updated`);
+        if (!res.ok) throw new Error('GitHub API error: ' + res.status);
+        const repos = await res.json();
+        if (!Array.isArray(repos) || repos.length === 0) {
+          projectsNotice.textContent = 'No public repos found.';
+          return;
+        }
+
+        // map by name for quick lookup
+        const repoMap = {};
+        repos.forEach(r => { repoMap[r.name.toLowerCase()] = r; });
+
+        // preserve order of FILTER_REPOS
+        const found = [];
+        FILTER_REPOS.forEach(name => {
+          const key = name.toLowerCase();
+          if (repoMap[key]) found.push(repoMap[key]);
+        });
+
+        // fallback to top recent if none of the listed found
+        let toRender = found.length ? found : repos.slice(0, 6);
+        if (!found.length) projectsNotice.textContent = 'Selected repositories not found — showing recent public repos.';
+
+        renderRepos(toRender);
+        document.getElementById('repoCount').textContent = repos.length;
+        projectsNotice.textContent = '';
+      } catch (err) {
+        console.error(err);
+        projectsNotice.textContent = 'Unable to fetch GitHub repos — check console for details.';
+      }
+    }
+
+    function renderRepos(list) {
+      projectsGrid.innerHTML = '';
+      list.forEach(repo => {
+        const fallback = (() => {
+          const n = repo.name.toLowerCase();
+          if (n.includes('nasa')) return 'React app integrating NASA APIs and visualizing space data.';
+          if (n.includes('video')) return 'Video backend that handles uploads, streaming metadata, and access control.';
+          if (n.includes('leaderboard')) return 'Leaderboard backend with scoring, auth and monitoring.';
+          return repo.description || '';
+        })();
+
+        const card = document.createElement('article');
+        card.className = 'p-4 rounded-2xl glass ring-1 ring-white/6 shadow-lg hover:translate-y-1 transform transition';
+        card.innerHTML = `
+          <div class="flex items-start justify-between gap-4">
+            <div class="flex-1">
+              <h3 class="font-semibold text-white text-lg"><a href="${repo.html_url}" target="_blank" rel="noopener noreferrer" class="hover:underline">${repo.name}</a></h3>
+              <p class="text-sm text-slate-300 mt-2">${escapeHtml(fallback)}</p>
+              <div class="mt-3 text-xs text-slate-400">Primary: ${repo.language || 'JavaScript'} • Updated: ${new Date(repo.updated_at).toLocaleDateString()}</div>
+              <div class="mt-3 flex gap-2 text-xs text-slate-400">
+                <span class="px-2 py-1 rounded-full bg-white/3">★ ${repo.stargazers_count}</span>
+                <span class="px-2 py-1 rounded-full bg-white/3">⑂ ${repo.forks_count}</span>
+              </div>
+            </div>
+            <div class="hidden sm:flex items-center justify-center w-20 h-20 rounded-lg bg-gradient-to-br from-accent/12 to-accent2/10">
+              <svg viewBox="0 0 24 24" class="w-10 h-10 text-white opacity-90"><path fill="currentColor" d="M12 2L2 7l10 5 10-5-10-5z"></path></svg>
+            </div>
+          </div>
+        `;
+        projectsGrid.appendChild(card);
+      });
+    }
+
+    // small helper to avoid injecting broken HTML from repo description
+    function escapeHtml(str) {
+      if (!str) return '';
+      return String(str)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+
+    loadReposFiltered();
+
+    // Contact form (placeholder - EmailJS example)
+    document.getElementById('contactForm').addEventListener('submit', function (e) {
+      e.preventDefault();
+      const form = e.target;
+      const notice = document.getElementById('contactNotice');
+      notice.textContent = 'Sending...';
+      if (EMAILJS_USER === 'YOUR_EMAILJS_USER_ID') {
+        notice.textContent = 'EmailJS not configured. Replace EMAILJS constants in the script.';
+        return;
+      }
+      // If you add EmailJS script, you can init and send:
+      // emailjs.init(EMAILJS_USER);
+      // emailjs.send(EMAILJS_SERVICE, EMAILJS_TEMPLATE, {
+      //   name: form.name.value, email: form.email.value, message: form.message.value
+      // }).then(() => notice.textContent = 'Message sent — thank you!')
+      //   .catch(() => notice.textContent = 'Failed to send message.');
+    });
+  </script>
+</body>
+</html>
